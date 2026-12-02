@@ -22,11 +22,11 @@ struct MenuBarIconView: View {
     private var symbolName: String {
         switch state {
         case .disconnected:
-            return "shield"
+            return "shield.fill"
         case .connecting, .reconnecting, .disconnecting:
             return "shield.lefthalf.filled"
         case .awaitingMFA:
-            return "lock.shield"
+            return "lock.shield.fill"
         case .connected:
             return "checkmark.shield.fill"
         case .degraded:
@@ -39,11 +39,9 @@ struct MenuBarIconView: View {
     private var symbolColor: Color {
         switch state {
         case .disconnected:
-            return .secondary
-        case .connecting, .reconnecting, .disconnecting:
-            return .yellow
-        case .awaitingMFA:
-            return .blue
+            return .red
+        case .connecting, .reconnecting, .disconnecting, .awaitingMFA:
+            return .orange
         case .connected:
             return .green
         case .degraded:

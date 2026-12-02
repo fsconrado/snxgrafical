@@ -146,9 +146,8 @@ struct MenuBarPopoverView: View {
 
     private var statusColor: Color {
         switch store.connectionState {
-        case .disconnected: return .gray
-        case .connecting, .reconnecting, .disconnecting: return .yellow
-        case .awaitingMFA: return .blue
+        case .disconnected: return .red
+        case .connecting, .reconnecting, .disconnecting, .awaitingMFA: return .orange
         case .connected: return .green
         case .degraded: return .orange
         case .error: return .red
